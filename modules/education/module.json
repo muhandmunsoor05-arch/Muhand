@@ -1,0 +1,62 @@
+{
+  "id": "education",
+  "name": "Education Agency",
+  "version": "0.0.1",
+  "description": "Student CRM, university and programme database, admission tracking, document checklists and follow-ups for study-abroad agencies.",
+  "status": "planned",
+  "permissions": [
+    { "key": "education.students.read", "description": "View students and leads (Staff: assigned students only)" },
+    { "key": "education.students.write", "description": "Create and update students and leads" },
+    { "key": "education.students.assign", "description": "Assign students to counsellors" },
+    {
+      "key": "education.students.pii",
+      "description": "View passport/ID numbers and contact details",
+      "sensitivity": "restricted"
+    },
+    { "key": "education.universities.read", "description": "View universities, programmes and intakes" },
+    { "key": "education.universities.write", "description": "Manage universities, programmes and intakes" },
+    { "key": "education.commissions.read", "description": "View commission rates", "sensitivity": "confidential" },
+    { "key": "education.applications.read", "description": "View applications" },
+    { "key": "education.applications.write", "description": "Create and update applications" },
+    {
+      "key": "education.documents.read",
+      "description": "View and download student documents",
+      "sensitivity": "restricted"
+    },
+    { "key": "education.documents.write", "description": "Upload student documents", "sensitivity": "restricted" },
+    { "key": "education.imports.run", "description": "Import students and universities from CSV / Google Sheets" }
+  ],
+  "navigation": [
+    { "label": "Pipeline", "path": "/pipeline", "permission": "education.students.read" },
+    { "label": "Students", "path": "/students", "permission": "education.students.read" },
+    { "label": "Applications", "path": "/applications", "permission": "education.applications.read" },
+    { "label": "Universities", "path": "/universities", "permission": "education.universities.read" },
+    { "label": "Imports", "path": "/imports", "permission": "education.imports.run" }
+  ],
+  "kpis": [
+    {
+      "key": "education.active_leads",
+      "label": "Active leads",
+      "unit": "count",
+      "permission": "education.students.read"
+    },
+    {
+      "key": "education.applications_in_progress",
+      "label": "Applications in progress",
+      "unit": "count",
+      "permission": "education.applications.read"
+    },
+    {
+      "key": "education.deadlines_14d",
+      "label": "Deadlines in next 14 days",
+      "unit": "count",
+      "permission": "education.applications.read"
+    },
+    {
+      "key": "education.lead_conversion",
+      "label": "Lead to enrolled conversion",
+      "unit": "percent",
+      "permission": "education.students.read"
+    }
+  ]
+}

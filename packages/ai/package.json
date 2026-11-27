@@ -1,0 +1,17 @@
+{
+  "name": "@muhand-os/ai",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Claude integration: client, model routing, per-workspace budgets, usage tracking.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7"
+  }
+}

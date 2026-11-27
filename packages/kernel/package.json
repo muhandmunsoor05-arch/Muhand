@@ -1,0 +1,17 @@
+{
+  "name": "@muhand-os/kernel",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Kernel entities shared by every workspace: projects, tasks, notes, files, activity.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7"
+  }
+}

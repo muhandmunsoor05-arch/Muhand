@@ -1,0 +1,13 @@
+{
+  "id": "my_module",
+  "name": "My Module",
+  "version": "0.0.1",
+  "description": "Copy this folder to modules/<id>/ and follow docs/module-guide.md.",
+  "status": "planned",
+  "permissions": [
+    { "key": "my_module.items.read", "description": "View items" },
+    { "key": "my_module.items.write", "description": "Create and update items" }
+  ],
+  "navigation": [{ "label": "Items", "path": "/items", "permission": "my_module.items.read" }],
+  "kpis": [{ "key": "my_module.items_total", "label": "Items", "unit": "count", "permission": "my_module.items.read" }]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@muhand-os/workspace-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Workspace runtime: per-workspace database provisioning, connection routing and migrations.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7"
+  }
+}

@@ -1,0 +1,29 @@
+# Local development stack. Usage (from repo root):
+#   cp .env.example .env
+#   docker compose -f infra/docker-compose.dev.yml --env-file .env up -d
+#
+# One PostgreSQL server hosts the control-plane database and, from Phase 1,
+# one database per workspace (ws_<slug>), each with its own login role.
+name: muhand-os-dev
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-muhand}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: postgres
+    ports:
+      - "127.0.0.1:5432:5432" # localhost only, never exposed publicly
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

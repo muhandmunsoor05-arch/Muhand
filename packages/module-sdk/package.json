@@ -1,0 +1,20 @@
+{
+  "name": "@muhand-os/module-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Module contract: module.json schema, validation and registration helpers.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7"
+  }
+}

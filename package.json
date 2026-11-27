@@ -1,0 +1,28 @@
+{
+  "name": "muhand-os",
+  "private": true,
+  "description": "Muhand OS: a multi-business management platform with isolated workspaces, pluggable modules and scoped Claude AI access.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "db:dev:start": "bash scripts/dev-db.sh start",
+    "db:dev:stop": "bash scripts/dev-db.sh stop",
+    "db:dev:status": "bash scripts/dev-db.sh status"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "^22.20.7",
+    "turbo": "2.11.13",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

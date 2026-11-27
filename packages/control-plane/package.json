@@ -1,0 +1,17 @@
+{
+  "name": "@muhand-os/control-plane",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Control plane: users, workspaces registry, memberships, roles, API tokens, audit log, KPI snapshots, AI usage.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7"
+  }
+}

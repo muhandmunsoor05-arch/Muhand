@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local data and secrets: never commit
+.env
+.env.*
+!.env.example
+.local/
+*.pem
+*.key
+backups/
